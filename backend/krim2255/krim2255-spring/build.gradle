@@ -1,0 +1,18 @@
+plugins {
+    // Spring Boot plugin - megadja a "bootRun" taszkot
+    id 'org.springframework.boot' version '3.4.0'
+    // Spring dependency management plugin - megengedi a verziók mellőzését alább
+    //id 'io.spring.dependency-management' version '1.1.6'
+}
+dependencies {
+
+    implementation group: 'org.springframework.boot', name: 'spring-boot-starter-web', version: '3.4.0'
+    implementation group: 'org.springframework.boot', name: 'spring-boot-starter-validation', version: '3.4.0'
+    implementation group: 'org.springframework.boot', name: 'spring-boot-starter', version: '3.4.0'
+    implementation group: 'org.springframework.boot', name: 'spring-boot-starter-data-jpa', version: '3.4.0'
+    runtimeOnly group: 'com.mysql', name: 'mysql-connector-j', version: '9.1.0'
+    implementation group: 'com.zaxxer', name: 'HikariCP', version: '6.0.0'
+    implementation group: 'org.mapstruct', name: 'mapstruct', version: '1.6.3'
+    annotationProcessor  group: 'org.mapstruct', name: 'mapstruct-processor', version: '1.6.3'
+
+}

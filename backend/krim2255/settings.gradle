@@ -1,0 +1,6 @@
+rootProject.name = 'krim2255-idde'
+include 'krim2255-backend'
+include 'krim2255-desktop'
+include 'krim2255-web'
+include 'krim2255-spring'
+

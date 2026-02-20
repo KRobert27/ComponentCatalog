@@ -1,0 +1,53 @@
+plugins {
+    id 'war'
+}
+
+dependencies {
+    compileOnly group: 'jakarta.servlet', name: 'jakarta.servlet-api', version: '6.1.0'
+    implementation project(":krim2255-backend")
+    implementation group: 'com.fasterxml.jackson.core', name: 'jackson-databind', version: '2.18.0'
+    implementation group: 'com.fasterxml.jackson.dataformat', name: 'jackson-dataformat-yaml', version: '2.18.0'
+    implementation group: 'org.thymeleaf', name: 'thymeleaf', version: '3.1.2.RELEASE'
+
+}
+def deploymentName = 'krim2255-web'
+
+// beolvassuk környezeti változóból, hogy hova van telepítve a Tomcat
+def tomcatHome = System.getenv('CATALINA_HOME')
+logger.quiet("Tomcat home detected as '${tomcatHome}'")
+
+
+// ezzel a taszkkal telepítjük ki a wart a Tomcatre
+task deploy(type: Copy, dependsOn: 'war') {
+
+    // futás előtt megnézzük, hogy a Tomcat home-ja helyesen be van-e állítva
+    doFirst {
+        if (!tomcatHome) {
+            throw new InvalidUserDataException("Tomcat home (CATALINA_HOME) not set")
+        }
+    }
+
+    // a "war" task kimenetét másoljuk
+    from war.archiveFile
+
+    // átnevezzük a war állományt a megfelelő contextRoot kialakításáért
+    rename war.archiveFileName.get(), "${deploymentName}.war"
+
+    // a másolás célpontja a Tomcat "webapps" almappája
+    into "${tomcatHome}/webapps"
+}
+
+
+// Tomcat kitelepítés törlése
+task undeploy(type: Delete) {
+
+    // futás előtt megnézzük, hogy a Tomcat home-ja helyesen be van-e állítva
+    doFirst {
+        if (!tomcatHome) {
+            throw new InvalidUserDataException("Tomcat home (CATALINA_HOME) not set")
+        }
+    }
+
+    // töröljük a kitelepített war file-t
+    delete "${tomcatHome}/webapps/${deploymentName}.war"
+}

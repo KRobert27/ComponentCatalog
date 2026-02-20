@@ -1,0 +1,13 @@
+profiles:
+  active: jdbc
+
+jdbc:
+  daotype: jdbc
+  jdbcUrl: jdbc:mysql://localhost/components_database
+  jdbcUsername: root
+  jdbcPassword: root
+  jdbcMaxPoolSize: 10
+  jdbcDriverClassName: com.mysql.cj.jdbc.Driver
+
+mem:
+  daotype: mem

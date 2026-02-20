@@ -1,0 +1,12 @@
+plugins {
+    id 'application'
+}
+
+dependencies {
+    implementation project(":krim2255-backend")
+    implementation project(path: ':krim2255-backend')
+}
+
+application {
+    mainClass = 'edu.bbte.idde.krim2255.desktop.presentation.ComponentUI'
+}

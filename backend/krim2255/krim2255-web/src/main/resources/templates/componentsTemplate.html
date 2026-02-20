@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Components</title>
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+
+<h1>Components List</h1>
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Type</th>
+        <th>Price</th>
+        <th>Weight</th>
+        <th>In Stock</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="component : ${components}">
+        <td th:text="${component.id}"></td>
+        <td th:text="${component.name}"></td>
+        <td th:text="${component.type}"></td>
+        <td th:text="${component.price}"></td>
+        <td th:text="${component.weight}"></td>
+        <td th:text="${component.inStock}"></td>
+    </tr>
+    </tbody>
+</table>
+<form action="/krim2255-web/logout" method="post">
+    <button type="submit">Logout</button>
+</form>
+</body>
+</html>
