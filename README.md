@@ -1,4 +1,4 @@
-# ComponentShelf – Computer Components & Reviews (University Project)
+# ComponentCatalog – Computer Components & Reviews (University Project)
 
 University full‑stack project for managing a **catalog of computer components** and (in the JPA profile) **user reviews**.
 
