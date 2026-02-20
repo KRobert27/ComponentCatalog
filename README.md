@@ -1,9 +1,9 @@
-# ComponentShelf – Computer Components & Reviews (Full‑stack monorepo)
+# ComponentShelf – Computer Components & Reviews (University Project)
 
-This repository contains two separate projects meant to be versioned together:
+University full‑stack project for managing a **catalog of computer components** and (in the JPA profile) **user reviews**.
 
-- **Backend (Java / Gradle)**: multiple modules (core, Spring Boot REST API, desktop UI, servlet webapp).
-- **Frontend (React / Vite / TypeScript)**: SPA that consumes the backend REST API.
+- **Backend (Java / Gradle)**: multi-module project; Spring Boot REST API + MySQL (plus optional desktop + servlet webapp modules).
+- **Frontend (React / Vite / TypeScript)**: SPA that consumes the REST API to list/create/update/delete components and manage reviews.
 
 ## Repository structure
 
